@@ -2,6 +2,7 @@
 import React from "react";
 import jobRadarImage from "@/public/assets/jobradar.png";
 import candlesticksImage from "@/public/assets/candlesticks.png";
+import powerBiImage from "@/public/assets/Power BI Logo.png";
 import { Carousel, Card } from "@/components/ui/apple-cards-carousel";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
@@ -35,6 +36,21 @@ export default function ProjectDisplay() {
 }
 
 const data = [
+  {
+    category: "Data Visualisation",
+    title: "Power BI Dashboards",
+    src: powerBiImage,
+    imageContain: true,
+    tags: ["Power BI", "Data Visualisation", "Dashboards"],
+    description: "Explore interactive dashboards and visualisations built with Power BI.",
+    details: [],
+    dashboards: [
+      {
+        title: "Showcase",
+        src: "https://app.powerbi.com/view?r=eyJrIjoiY2VmZGRlNTctNDk1Ny00ZDZjLWI0NjEtODRhM2Y1ZGFjNGYzIiwidCI6ImMxYjI1ZTFhLTc5NGUtNDVmNS05OGJmLTI3OTFhMDcxNmY4NyJ9",
+      },
+    ],
+  },
   {
     category: "AI & Job Search Automation",
     title: "Job Radar",

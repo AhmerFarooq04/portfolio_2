@@ -28,6 +28,8 @@ type Card = {
   tags?: string[];
   description: string;
   details: { title: string; text: string }[];
+  imageContain?: boolean;
+  dashboards?: { title: string; src: string }[];
 };
 
 export const CarouselContext = createContext<{
@@ -190,7 +192,7 @@ export const Card = ({
         className="group relative flex h-[20rem] w-64 overflow-hidden rounded-3xl bg-white/10 p-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-1 md:h-[35rem] md:w-[26rem]"
       >
         <div className="relative size-full overflow-hidden rounded-2xl bg-dark-1">
-          <BlurImage src={card.src} alt={card.title} fill sizes="(max-width: 767px) 256px, 416px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+          <BlurImage src={card.src} alt={card.title} fill sizes="(max-width: 767px) 256px, 416px" className={cn("transition-transform duration-500 group-hover:scale-105", card.imageContain ? "object-contain p-12" : "object-cover")} />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/10 to-black/90" />
           <div className="relative p-6 text-white md:p-8">
             <p className="font-glancyr text-sm">{card.category}</p>
@@ -241,6 +243,7 @@ export const Card = ({
                   {card.github && <Link href={card.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-black/25 px-4 py-3 text-sm"><GitHubLogoIcon className="size-4" /> GitHub</Link>}
                 </div>
               </section>
+              {card.dashboards && <DashboardViewer dashboards={card.dashboards} />}
               <div className="grid gap-4 md:col-span-2 md:grid-cols-3">
                 {card.details.map((detail, detailIndex) => (
                   <section key={detail.title} className="rounded-3xl border border-white/10 bg-zinc-900 p-6 md:p-8">
@@ -257,6 +260,33 @@ export const Card = ({
     </>
   );
 };
+
+function DashboardViewer({ dashboards }: { dashboards: { title: string; src: string }[] }) {
+  const [active, setActive] = useState(0);
+  const dashboard = dashboards[active];
+
+  return (
+    <section className="rounded-3xl border border-white/10 bg-zinc-900 p-4 md:col-span-2 md:p-6" aria-label="Power BI dashboards">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs uppercase tracking-widest text-zinc-400">Interactive dashboard</p>
+          <h3 className="mt-1 font-glancyr700 text-xl">{dashboard.title}</h3>
+        </div>
+        <div className="flex items-center gap-3">
+          <a href={dashboard.src} target="_blank" rel="noopener noreferrer" className="text-sm text-purple-1 underline underline-offset-4">Open dashboard</a>
+          {dashboards.length > 1 && (
+            <div className="flex items-center gap-2" aria-label="Dashboard navigation">
+              <button type="button" onClick={() => setActive((active - 1 + dashboards.length) % dashboards.length)} aria-label="Previous dashboard" className="rounded-full bg-white/10 p-2 hover:bg-white/20"><IconArrowNarrowLeft className="size-5" /></button>
+              <span className="text-sm text-zinc-400" aria-live="polite">{active + 1} / {dashboards.length}</span>
+              <button type="button" onClick={() => setActive((active + 1) % dashboards.length)} aria-label="Next dashboard" className="rounded-full bg-white/10 p-2 hover:bg-white/20"><IconArrowNarrowRight className="size-5" /></button>
+            </div>
+          )}
+        </div>
+      </div>
+      <iframe key={dashboard.src} title={dashboard.title} src={dashboard.src} allowFullScreen loading="lazy" className="aspect-[600/374] w-full rounded-xl border-0 bg-white" />
+    </section>
+  );
+}
 
 export const BlurImage = ({
   height,
