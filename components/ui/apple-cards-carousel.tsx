@@ -27,7 +27,11 @@ type Card = {
   github?: string;
   tags?: string[];
   description: string;
-  details: { title: string; text: string }[];
+  details?: { title: string; text: string }[];
+  content?: React.ReactNode;
+  subtitle?: string;
+  projectType?: string;
+  technologies?: string[];
   imageContain?: boolean;
   dashboards?: { title: string; src: string }[];
 };
@@ -197,6 +201,7 @@ export const Card = ({
           <div className="relative p-6 text-white md:p-8">
             <p className="font-glancyr text-sm">{card.category}</p>
             <h2 className="mt-2 font-glancyr700 text-2xl md:text-4xl">{card.title}</h2>
+            {card.subtitle && <p className="text-xs md:text-base">{card.subtitle}</p>}
           </div>
           <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-8">
             <div className="mb-5 flex flex-wrap gap-2">
@@ -228,15 +233,16 @@ export const Card = ({
               </button>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="relative min-h-64 overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 md:min-h-96">
+              {!card.content && <div className="relative min-h-64 overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 md:min-h-96">
                 <BlurImage src={card.src} alt={`${card.title} preview`} fill sizes="(max-width: 767px) 90vw, 560px" className="object-contain p-3" />
-              </div>
-              <section className="flex flex-col rounded-3xl bg-purple-1 p-6 text-dark-1 md:p-8">
-                <p className="text-xs font-semibold uppercase tracking-widest">About the project</p>
+              </div>}
+              <section className={cn("flex flex-col rounded-3xl bg-purple-1 p-6 text-dark-1 md:p-8", card.content && "md:col-span-2")}>
+                <p className="text-xs font-semibold uppercase tracking-widest">{card.projectType ?? "About the project"}</p>
                 <h2 id={titleId} className="mt-4 font-glancyr700 text-3xl md:text-5xl">{card.title}</h2>
+                {card.subtitle && <p className="mt-2 font-glancyr text-lg">{card.subtitle}</p>}
                 <p className="mt-5 leading-relaxed">{card.description}</p>
                 <div className="mb-6 mt-5 flex flex-wrap gap-2">
-                  {card.tags?.map((tag) => <span key={tag} className="rounded-full border border-black/20 px-3 py-1 text-xs">{tag}</span>)}
+                  {(card.technologies ?? card.tags)?.map((tag) => <span key={tag} className="rounded-full border border-black/20 px-3 py-1 text-xs">{tag}</span>)}
                 </div>
                 <div className="mt-auto flex flex-wrap gap-3">
                   {card.link && <Link href={card.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-dark-1 px-4 py-3 text-sm text-white">Visit project <ArrowTopRightIcon className="size-4" /></Link>}
@@ -244,7 +250,8 @@ export const Card = ({
                 </div>
               </section>
               {card.dashboards && <DashboardViewer dashboards={card.dashboards} />}
-              <div className="grid gap-4 md:col-span-2 md:grid-cols-3">
+              {card.content}
+              {card.details && <div className="grid gap-4 md:col-span-2 md:grid-cols-3">
                 {card.details.map((detail, detailIndex) => (
                   <section key={detail.title} className="rounded-3xl border border-white/10 bg-zinc-900 p-6 md:p-8">
                     <p className="mb-6 font-mono text-xs text-purple-1">{String(detailIndex + 1).padStart(2, "0")}</p>
@@ -252,7 +259,7 @@ export const Card = ({
                     <p className="mt-3 text-sm leading-relaxed text-zinc-400">{detail.text}</p>
                   </section>
                 ))}
-              </div>
+              </div>}
             </div>
           </div>
         )}

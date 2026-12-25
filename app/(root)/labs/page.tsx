@@ -1,6 +1,8 @@
 "use client";
 import React from "react";
 import proxmoxImage from "@/public/assets/proxmox.png";
+import grafanaLogo from "@/public/assets/Glossy Pixel-Art Grafana Logo.png";
+import Northstar from "./northstar";
 import { Carousel, Card } from "@/components/ui/apple-cards-carousel";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
@@ -31,6 +33,19 @@ export default function LabDisplay() {
 }
 
 const data = [
+  {
+    title: "Northstar",
+    category: "IT Infrastructure / DevOps",
+    subtitle: "Proxmox Infrastructure & Observability",
+    projectType: "Personal Infrastructure Project · 2026",
+    technologies: ["Proxmox VE", "Linux", "Ubuntu Server", "Docker", "Docker Compose", "Prometheus", "Grafana", "PromQL", "Alertmanager", "Uptime Kuma", "Node Exporter", "Corosync", "Tailscale", "Bash", "SSH", "systemd"],
+    src: grafanaLogo,
+    imageContain: true,
+    tags: ["Grafana", "Prometheus", "Proxmox VE"],
+    description:
+      "I used Grafana and Linux logs to trace a power-management loop on one Proxmox host. Fixing it cut observed CPU use from 30.9% to 3.0%.",
+    content: <Northstar />,
+  },
   {
     category: "Infrastructure & Self-Hosting",
     title: "Proxmox Homelab",
