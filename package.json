@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:backup": "node scripts/build-backup.mjs",
     "start": "next start",
     "lint": "eslint ."
   },

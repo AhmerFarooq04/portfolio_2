@@ -9,3 +9,9 @@ README.md
 .env.*
 npm-debug.log*
 pnpm-lock.yaml
+out
+.backup-*
+*.tsbuildinfo
+*.pem
+*.key
+*.log

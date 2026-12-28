@@ -128,7 +128,7 @@ export default function RootLayout({
       >
         <ThemeProvider attribute="class" defaultTheme="light">
           {children}
-          <Analytics />
+          {process.env.NEXT_PUBLIC_STATIC_BACKUP !== "true" && <Analytics />}
           <div className="absolute inset-0 size-full overflow-hidden dark:hidden ">
             <GridPattern
               numSquares={45}

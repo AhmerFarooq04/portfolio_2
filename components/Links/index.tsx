@@ -17,6 +17,7 @@ const Links = () => {
         {Socials.slice(0, 2).map((item, index) => (
           <li key={item.href} className="group">
             <Link
+              prefetch={item.href.endsWith(".pdf") ? false : undefined}
               href={item.href}
               target="_blank"
               className="border dark:border-0 border-dark-4 rounded-2xl flex items-center justify-center p-0.5 max-lg:size-[3.4rem] lg:size-[3.8rem] max-sm:size-[3.2rem]"
